@@ -9,7 +9,7 @@
       
       
       
-        <link rel="prev" href="../module_openpyxl/">
+        <link rel="prev" href="../module_os/">
       
       
         <link rel="next" href="../module_pickle/">
@@ -1267,6 +1267,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../module_os/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1342,10 +1370,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#prufen-ob-eine-datei-existiert" class="md-nav__link">
+  <a href="#eine-datei-auslesen" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prüfen ob eine Datei existiert
+        Eine Datei auslesen
       
     </span>
   </a>
@@ -1364,7 +1392,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#prufen-ob-eine-datei-existiert_1" class="md-nav__link">
+  <a href="#prufen-ob-eine-datei-existiert" class="md-nav__link">
     <span class="md-ellipsis">
       
         Prüfen, ob eine Datei existiert
@@ -1492,6 +1520,62 @@
     
   
     Socket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module_subprocess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subprocess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module_sys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SYS
   
 
     
@@ -3126,6 +3210,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../module_os.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../module_pathlib.en/" class="md-nav__link">
         
   
@@ -3218,6 +3330,62 @@
     
   
     Socket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module_subprocess.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subprocess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module_sys.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SYS
   
 
     
@@ -3814,10 +3982,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#prufen-ob-eine-datei-existiert" class="md-nav__link">
+  <a href="#eine-datei-auslesen" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Prüfen ob eine Datei existiert
+        Eine Datei auslesen
       
     </span>
   </a>
@@ -3836,7 +4004,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#prufen-ob-eine-datei-existiert_1" class="md-nav__link">
+  <a href="#prufen-ob-eine-datei-existiert" class="md-nav__link">
     <span class="md-ellipsis">
       
         Prüfen, ob eine Datei existiert
@@ -3905,15 +4073,11 @@
 <p><code>pathlib</code> erleichtert den Umgang mit Datei- und Ordnerpfaden in Python.
 Es macht den Code lesbarer und plattformunabhängig.</p>
 <h2 id="beispiele">Beispiele</h2>
-<h3 id="prufen-ob-eine-datei-existiert">Prüfen ob eine Datei existiert</h3>
+<h3 id="eine-datei-auslesen">Eine Datei auslesen</h3>
 <pre><code class="language-python">from pathlib import Path
 
-if Path(&quot;log.txt&quot;).exists():
-
-    with pfad.open(&quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
-        zeilen = [zeile.strip() for zeile in f]
-else:
-    print(&quot;Datei nicht vorhanden&quot;)
+with Path(&quot;log.txt&quot;).open(&quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+    [print(zeile.strip()) for zeile in f]
 </code></pre>
 <h3 id="dateinamen-zusammenbauen">Dateinamen zusammenbauen</h3>
 <pre><code class="language-python">from pathlib import Path
@@ -3921,7 +4085,7 @@ else:
 pfad = Path(&quot;daten/verzeichnis&quot;) / &quot;kunde.txt&quot;
 print(pfad)
 </code></pre>
-<h3 id="prufen-ob-eine-datei-existiert_1">Prüfen, ob eine Datei existiert</h3>
+<h3 id="prufen-ob-eine-datei-existiert">Prüfen, ob eine Datei existiert</h3>
 <pre><code class="language-python">from pathlib import Path
 
 pfad = Path(&quot;daten.txt&quot;)

@@ -9,7 +9,7 @@
       
       
       
-        <link rel="prev" href="../module_openpyxl.en/">
+        <link rel="prev" href="../module_os.en/">
       
       
         <link rel="next" href="../module_pickle.en/">
@@ -1266,6 +1266,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../module_os/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../module_pathlib/" class="md-nav__link">
         
   
@@ -1358,6 +1386,62 @@
     
   
     Socket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module_subprocess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subprocess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module_sys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SYS
   
 
     
@@ -2993,6 +3077,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../module_os.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -3068,10 +3180,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#checking-if-a-file-exists" class="md-nav__link">
+  <a href="#reading-a-file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Checking if a file exists
+        Reading a file
       
     </span>
   </a>
@@ -3090,7 +3202,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#checking-if-a-file-exists_1" class="md-nav__link">
+  <a href="#checking-if-a-file-exists" class="md-nav__link">
     <span class="md-ellipsis">
       
         Checking if a file exists
@@ -3218,6 +3330,62 @@
     
   
     Socket
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module_subprocess.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subprocess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module_sys.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SYS
   
 
     
@@ -3814,10 +3982,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#checking-if-a-file-exists" class="md-nav__link">
+  <a href="#reading-a-file" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Checking if a file exists
+        Reading a file
       
     </span>
   </a>
@@ -3836,7 +4004,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#checking-if-a-file-exists_1" class="md-nav__link">
+  <a href="#checking-if-a-file-exists" class="md-nav__link">
     <span class="md-ellipsis">
       
         Checking if a file exists
@@ -3905,15 +4073,11 @@
 <p><code>pathlib</code> makes it easier to work with file and directory paths in Python.
 It makes the code more readable and platform-independent.</p>
 <h2 id="examples">Examples</h2>
-<h3 id="checking-if-a-file-exists">Checking if a file exists</h3>
+<h3 id="reading-a-file">Reading a file</h3>
 <pre><code class="language-python">from pathlib import Path
 
-if Path('log.txt').exists():
-
-    with path.open('r', encoding=&quot;utf-8&quot;) as f:
-        lines = [line.strip() for line in f]
-else:
-    print('File not found')
+with Path(&quot;log.txt&quot;).open(&quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+    [print(line.strip()) for line in f]
 </code></pre>
 <h3 id="constructing-file-names">Constructing file names</h3>
 <pre><code class="language-python">from pathlib import Path
@@ -3921,7 +4085,7 @@ else:
 path = Path('data/directory') / 'customer.txt'
 print(path)
 </code></pre>
-<h3 id="checking-if-a-file-exists_1">Checking if a file exists</h3>
+<h3 id="checking-if-a-file-exists">Checking if a file exists</h3>
 <pre><code class="language-python">from pathlib import Path
 
 path = Path('data.txt')
