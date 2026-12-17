@@ -64,7 +64,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#measuring-runtime-performance" class="md-skip">
+        <a href="#measuring-runtime-and-performance" class="md-skip">
           Skip to content
         </a>
       
@@ -4005,10 +4005,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#time-difference-using-timetime" class="md-nav__link">
+  <a href="#1-timeperf_counter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Time difference using time.time
+        1. time.perf_counter()
       
     </span>
   </a>
@@ -4016,10 +4016,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#using-timeperf_counter" class="md-nav__link">
+  <a href="#2-timeit" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Using time.perf_counter()
+        2. timeit
       
     </span>
   </a>
@@ -4027,10 +4027,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#verwendung-von-timeit" class="md-nav__link">
+  <a href="#3-using-a-decorator" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Verwendung von timeit
+        3. Using a decorator
       
     </span>
   </a>
@@ -4038,10 +4038,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#mit-einem-decorator" class="md-nav__link">
+  <a href="#4-cprofile" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mit einem Decorator
+        4. cProfile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-method-should-you-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which method should you use?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
       
     </span>
   </a>
@@ -4155,10 +4177,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#time-difference-using-timetime" class="md-nav__link">
+  <a href="#1-timeperf_counter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Time difference using time.time
+        1. time.perf_counter()
       
     </span>
   </a>
@@ -4166,10 +4188,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#using-timeperf_counter" class="md-nav__link">
+  <a href="#2-timeit" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Using time.perf_counter()
+        2. timeit
       
     </span>
   </a>
@@ -4177,10 +4199,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#verwendung-von-timeit" class="md-nav__link">
+  <a href="#3-using-a-decorator" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Verwendung von timeit
+        3. Using a decorator
       
     </span>
   </a>
@@ -4188,10 +4210,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#mit-einem-decorator" class="md-nav__link">
+  <a href="#4-cprofile" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mit einem Decorator
+        4. cProfile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-method-should-you-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which method should you use?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation
       
     </span>
   </a>
@@ -4215,86 +4259,162 @@
 
 
 
-<h1 id="measuring-runtime-performance">Measuring runtime performance</h1>
-<p>There are several ways to measure the runtime of a Python script. Here are some of the most common methods</p>
-<h2 id="time-difference-using-timetime">Time difference using <code>time.time</code></h2>
-<pre><code class="language-python">import time
+<h1 id="measuring-runtime-and-performance">Measuring runtime and performance</h1>
+<p>All modules used belong to the Python standard library. Each example below can be run independently.</p>
+<h2 id="1-timeperf_counter">1. time.perf_counter()</h2>
+<p>Measures the elapsed time of a single function call using a high-resolution clock.</p>
+<pre><code class="language-python">from time import perf_counter
 
-def square(n):
-   for i in n:
-      yield (i*i)
 
-t_start=time.time()
-res=quadrat([10,20,30,40])
+def count_primes(start, end):
+    count = 0
+    for number in range(max(2, start), end + 1):
+        count += 1
+        for divisor in range(2, number):
+            if number % divisor == 0:
+                count -= 1
+                break
+    return count
 
-for num in res:
-   print(num)
 
-t_end=time.time()
+start_time = perf_counter()
+count = count_primes(1, 30_000)
+elapsed = perf_counter() - start_time
 
-print(f&quot;Runtime {round(t_end-t_start,6)} seconds&quot;)
+print(f&quot;Primes found: {count}&quot;)
+print(f&quot;Runtime: {elapsed:.6f} s&quot;)
 </code></pre>
-<h2 id="using-timeperf_counter">Using time.perf_counter()</h2>
-<pre><code class="language-python">import time
+<h2 id="2-timeit">2. timeit</h2>
+<p>Repeats the same measurement. <code>number</code> specifies calls per measurement, while <code>repeat</code> specifies the number of measurements. Because the original search is relatively expensive, each measurement runs just one call.</p>
+<pre><code class="language-python">from timeit import repeat
 
-def square(n):
-   for i in n:
-      yield (i*i)
 
-t_start=start_time = time.perf_counter()
-res=square([10,20,30,40])
+def count_primes(start, end):
+    count = 0
+    for number in range(max(2, start), end + 1):
+        count += 1
+        for divisor in range(2, number):
+            if number % divisor == 0:
+                count -= 1
+                break
+    return count
 
-for num in res:
-   print(num)
 
-t_end=start_time = time.perf_counter()
-
-print(f&quot;Runtime {round(t_end-t_start,6)} seconds&quot;)
+number = 1
+timings = repeat(
+    lambda: count_primes(1, 30_000),
+    number=number,
+    repeat=3,
+)
+seconds_per_call = [duration / number for duration in timings]
+print(&quot;Runtimes per call:&quot;, seconds_per_call)
+print(f&quot;Best runtime: {min(seconds_per_call):.6f} s&quot;)
 </code></pre>
-<h2 id="verwendung-von-timeit">Verwendung von timeit</h2>
-<pre><code class="language-python">import timeit
+<p>The values returned by <code>repeat()</code> are total times per measurement; dividing by <code>number</code> gives the time per call. The minimum indicates the best observed runtime. For a quick test, reduce the upper bound in any example.</p>
+<h2 id="3-using-a-decorator">3. Using a decorator</h2>
+<p>The decorator adds timing without changing the search algorithm. <code>wraps()</code> preserves metadata such as the decorated function’s name and docstring.</p>
+<pre><code class="language-python">from functools import wraps
+from time import perf_counter
 
-code_messung='''
 
-def quadrat(n):
-   for i in n:
-      yield (i*i)
-
-res=quadrat([10,20,30,40])
-
-for num in res:
-   print(num)
-'''
-
-execution_time = timeit.timeit(code_messung, number=1)
-
-print(f&quot;Laufzeit: {execution_time} Sekunden&quot;)
-</code></pre>
-<ul>
-<li>Mit number kann die Anzahl der Durchführungen bestimmt werden</li>
-</ul>
-<h2 id="mit-einem-decorator">Mit einem Decorator</h2>
-<pre><code class="language-python">import time
-
-def timer_decorator(func):
+def timer(func):
+    @wraps(func)
     def wrapper(*args, **kwargs):
-        start_time = time.time()
+        start_time = perf_counter()
         result = func(*args, **kwargs)
-        end_time = time.time()
-        print(f&quot;Laufzeit von {func.__name__}: {round(end_time - start_time,6)} Sekunden&quot;)
+        elapsed = perf_counter() - start_time
+        print(f&quot;{func.__name__}: {elapsed:.6f} s&quot;)
         return result
+
     return wrapper
 
-@timer_decorator
-def quadrat(n):
-   for i in n:
-      yield (i*i)
 
-res=quadrat([10,20,30,40])
+@timer
+def count_primes(start, end):
+    count = 0
+    for number in range(max(2, start), end + 1):
+        count += 1
+        for divisor in range(2, number):
+            if number % divisor == 0:
+                count -= 1
+                break
+    return count
 
-for num in res:
-   print(num)
+
+count = count_primes(1, 30_000)
+print(f&quot;Primes found: {count}&quot;)
 </code></pre>
+<p>The measurement includes execution of the search function, but not the subsequent output. This function returns a number directly; for a generator function, this decorator would initially measure only generator creation, not its later iteration.</p>
+<h2 id="4-cprofile">4. cProfile</h2>
+<p><code>cProfile</code> shows how often functions are called and where execution time is spent. <code>runcall()</code> profiles only the prime search and preserves its return value.</p>
+<pre><code class="language-python">import cProfile
+import pstats
+
+
+def count_primes(start, end):
+    count = 0
+    for number in range(max(2, start), end + 1):
+        count += 1
+        for divisor in range(2, number):
+            if number % divisor == 0:
+                count -= 1
+                break
+    return count
+
+
+profiler = cProfile.Profile()
+count = profiler.runcall(count_primes, 1, 30_000)
+
+print(f&quot;Primes found: {count}&quot;)
+stats = pstats.Stats(profiler)
+stats.strip_dirs().sort_stats(pstats.SortKey.CUMULATIVE).print_stats(10)
+</code></pre>
+<p>Key columns:</p>
+<ul>
+<li><code>ncalls</code>: Number of function calls.</li>
+<li><code>tottime</code>: Time spent in the function itself, excluding called subfunctions.</li>
+<li><code>cumtime</code>: Time spent in the function including called subfunctions.</li>
+<li><code>percall</code>: Average per call for the corresponding time column.</li>
+</ul>
+<p>Output is sorted by descending <code>cumtime</code> and limited to ten entries. Because the loops are contained in <code>count_primes()</code>, most execution time appears there. <code>cProfile</code> does not report individual loops or lines separately. Profiling adds overhead, so these times should not be compared directly with measurements taken without a profiler.</p>
+<p>Alternatively, profile the original script directly:</p>
+<pre><code class="language-bash">python -m cProfile -s cumulative te.py
+</code></pre>
+<p>This executes the entire script, including its output. It does not automatically apply the correction that excludes 1 from the prime count.</p>
+<h2 id="which-method-should-you-use">Which method should you use?</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>perf_counter()</code></td>
+<td>Measure elapsed time for a code section</td>
+</tr>
+<tr>
+<td><code>timeit</code></td>
+<td>Repeat measurements to compare runtimes</td>
+</tr>
+<tr>
+<td>Decorator</td>
+<td>Reuse timing logic across functions</td>
+</tr>
+<tr>
+<td><code>cProfile</code></td>
+<td>Investigate execution time at function level</td>
+</tr>
+</tbody>
+</table>
+<h2 id="documentation">Documentation</h2>
+<ul>
+<li><a href="https://docs.python.org/3/library/time.html#time.perf_counter">time.perf_counter()</a></li>
+<li><a href="https://docs.python.org/3/library/timeit.html">timeit</a></li>
+<li><a href="https://docs.python.org/3/library/functools.html#functools.wraps">functools.wraps()</a></li>
+<li><a href="https://docs.python.org/3/library/profile.html">cProfile und pstats</a></li>
+</ul>
 
 
 
