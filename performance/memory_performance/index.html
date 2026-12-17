@@ -4172,7 +4172,7 @@
 
 
 <h1 id="performance-messung-memory">Performance Messung Memory</h1>
-<p>Nach dem Import von <code>memory_profiler</code> als <code>mp</code> können verschiedene Funktionen und Dekoratoren verwendet werden, um den Speicherverbrauch von Python-Code zu analysieren. Hier sind zwei Möglichkeiten.</p>
+<p>Nach dem Import von <code>memory_profiler</code> als <code>mp</code> können verschiedene Funktionen und Dekoratoren verwendet werden, um den Speicherverbrauch von Python-Code zu analysieren. Hier sind zwei Möglichkeiten am Beispiel einer Primzahlsuche.</p>
 <h2 id="speicherverbrauch-pro-zeile">Speicherverbrauch pro Zeile</h2>
 <p>Mit dem Dekorator <code>@mp.profile</code> wird der Speicherverbrauch für jede ausgeführte Zeile einer Funktion angezeigt.</p>
 <p>Beispielskript:</p>
@@ -4180,23 +4180,23 @@
 
 
 @mp.profile
-def quadrat(x):
-    q = x * x
-    print(q)
+def count_primes(start, end):
+    count = 0
+    for number in range(max(2, start), end + 1):
+        count += 1
+        for divisor in range(2, number):
+            if number % divisor == 0:
+                count -= 1
+                break
+    return count
 
 
 if __name__ == &quot;__main__&quot;:
-    quadrat(10)
+    count = count_primes(1, 300)
+    print(f&quot;Gefundene Primzahlen: {count}&quot;)
 </code></pre>
-<p>Beispielausgabe:</p>
-<pre><code class="language-text">Line #    Mem usage    Increment  Occurences   Line Contents
-============================================================
-     4     28.5 MiB     28.5 MiB           1   @mp.profile
-     5                                     def quadrat(x):
-     6     28.5 MiB      0.0 MiB           1       q = x * x
-     7     28.5 MiB      0.0 MiB           1       print(q)
-</code></pre>
-<p>Die angegebenen Speicherwerte sind Beispielwerte und können bei der Ausführung abweichen.</p>
+<p>Die Funktion zählt die Primzahlen im Intervall von 1 bis 300 einschliesslich beider Grenzen. Die Suche beginnt bei 2, da 1 keine Primzahl ist.</p>
+<p>Die zeilenweise Auswertung enthält die Spalten <code>Line #</code>, <code>Mem usage</code>, <code>Increment</code>, <code>Occurrences</code> und <code>Line Contents</code>. Die Speicherwerte hängen von der Ausführungsumgebung ab und können zwischen den Durchläufen abweichen.</p>
 <h2 id="maximalen-gemessenen-speicherverbrauch-ermitteln">Maximalen gemessenen Speicherverbrauch ermitteln</h2>
 <p>Mit <code>mp.memory_usage()</code> wird der Speicherverbrauch während des Funktionsaufrufs gemessen. Mit <code>max()</code> lässt sich der höchste Wert aus den zurückgegebenen Messwerten ermitteln.</p>
 <p>Beispielskript:</p>
@@ -4204,25 +4204,31 @@ if __name__ == &quot;__main__&quot;:
 
 
 @mp.profile
-def quadrat(x):
-    q = x * x
-    print(q)
+def count_primes(start, end):
+    count = 0
+    for number in range(max(2, start), end + 1):
+        count += 1
+        for divisor in range(2, number):
+            if number % divisor == 0:
+                count -= 1
+                break
+    return count
 
 
 if __name__ == &quot;__main__&quot;:
-    mem_usage = mp.memory_usage((quadrat, (10,), {}))
+    mem_usage = mp.memory_usage((count_primes, (1, 300), {}))
     print(f&quot;Maximaler Speicherverbrauch: {max(mem_usage)} MiB&quot;)
 </code></pre>
 <ul>
-<li><code>quadrat</code> ist die zu untersuchende Funktion.</li>
-<li><code>(10,)</code> enthält die Positionsargumente für den Funktionsaufruf.</li>
+<li><code>count_primes</code> ist die zu untersuchende Funktion.</li>
+<li><code>(1, 300)</code> enthält die Positionsargumente für den Funktionsaufruf: die untere und obere Grenze.</li>
 <li><code>{}</code> enthält die Schlüsselwortargumente; hier werden keine übergeben.</li>
 <li>Der Dekorator <code>@mp.profile</code> erzeugt zusätzlich die zeilenweise Speicherauswertung.</li>
 </ul>
 <p>Beispiel für die abschliessende Ausgabe:</p>
 <pre><code class="language-text">Maximaler Speicherverbrauch: 26.51171875 MiB
 </code></pre>
-<p>Auch dieser Speicherwert ist ein Beispielwert und kann bei der Ausführung abweichen.</p>
+<p>Dieser Speicherwert dient nur der Illustration, ist kein Messergebnis dieses Beispiels und kann bei der Ausführung abweichen.</p>
 
 
 
